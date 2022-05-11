@@ -11,6 +11,13 @@ TRLN shared Argon code was updated to Blacklight 7. All local apps should be poi
 
 [https://github.com/trln/trln_argon/tree/argon-2](https://github.com/trln/trln_argon/tree/argon-2)
 
+## What changed from Argon 1?
+Summary of version changes that local apps should at least match:
+* Rails 6.1
+* Ruby 2.6 or 2.7 (Ruby 3 is something people could use, but we won't be able to provide assistance for Ruby 3 at this time)
+* Bootstrap 4
+* Blacklight 7.2.4 (7.2.5 is a bit of a moving target right now so the team decided to pin to 7.2.4 so local development could proceed; we will need to revisit updating to 7.2.5 or 8 later)
+
 # This is a to-do list
 
 * After upgrading the Rails gem version, do the following _in order_:
