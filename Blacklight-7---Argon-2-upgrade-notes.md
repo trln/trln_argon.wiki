@@ -3,7 +3,7 @@
 * After upgrading the Rails gem version, do the following _in order_:
   1. run `bundle exec rails active_storage:install`
   2. run `bundle exec rails app:update` -- this starts an interactive process allowing you to edit various configuration 
-     files, view diffs, and so forth.  At NC State we have enough local configuration that it's kind of dangerous to type 'Y', so use `d` and `n` a lot.  If you do overwrite a file and it breaks, `git checkout -- [path to file]` is your friend.
+     files, view diffs, and so forth.  If you have local configuration, it's kind of dangerous to type 'Y', so use `d` and `n` a lot.  If you do overwrite a file and it breaks or you lose some customisations, `git checkout -- [path to file]` is your friend.
 * note Rails 6 demands that all the stuff needed to support `ActiveStorage`, which we are not using, be installed, and some of that involves database tables and hence migrations.  So you'll need to run `bundle exec rails db:migrate` and you should probably add `config.active_storage.service = :local` to `config/application.rb` (or to individual environment files, but we're _globally_ not using it so ...).  This may still break, because it will create a migration to create a table that already exists, so you can add `if_not_exists:true` to the failing migration and we'll have inconsistent tables that we're not using.  Adjust tables manually if you have the time.  (_this advice will need to be updated for production_)
 * https://github.com/projectblacklight/blacklight/wiki/Update-to-Blacklight-7.0.1
 * https://github.com/projectblacklight/blacklight/wiki/Configuration---Results-View
@@ -30,7 +30,7 @@
 * various partial/template changes
    - `blacklight_suggest_index_path` will fail, use `suggest_catalog_index_path` instead (look at `bundle exec rails routes` for this kind of thing)
    - if you have overrides for displaying the field groups on the full record page (subjects, other details etc.) these are now rendered via viewcomponents.
-   - anything referencing `ajax_modal` partial should
+   - anything referencing `ajax_modal` partial should use `blacklight_modal` (or the dashed version if in JS/CSS)
 
 *  diff for NC State application controller for layouts and removed methods:
 ```ruby
@@ -48,8 +48,8 @@ class ApplicationController < ActionController::Base
 
 * We will probably need to start overriding some templates that are now hosted with [ViewComponents](https://viewcomponent.org) (ongoing)
   * sample PR for `trln_argon` outlining the process: https://github.com/trln/trln_argon/pull/318
-* Javascript generation has changed a bit; see https://github.com/projectblacklight/blacklight/wiki/Using-Sprockets-to-compile-javascript-assets#customization-options (one-time)
-* deployment will have to respect Rails 6' security measure where the hostname must be specified (https://blog.saeloun.com/2019/10/31/rails-6-adds-guard-against-dns-rebinding-attacks.html) -- even for dev, will need to add `catalog-local.lib.ncsu.edu` or similar to enable pulling in shared headers via CORS.  In production, will have to pull hostname(s) from environment
+* JavaScript generation has changed a bit; see https://github.com/projectblacklight/blacklight/wiki/Using-Sprockets-to-compile-javascript-assets#customization-options (one-time)
+* deployment will have to respect Rails 6' security measure where the hostname must be specified (https://blog.saeloun.com/2019/10/31/rails-6-adds-guard-against-dns-rebinding-attacks.html) -- even for dev, will need to add `catalog-local.lib.ncsu.edu` or similar to enable pulling in shared headers via CORS (NC State only; y'all can probably use `localhost`).  In production, will have to pull hostname(s) from environment
 * investigate vendoring for JS and CSS (so we can use importmaps in rails 7 or just keep using sprockets)
 * there are a lot of deprecation warnings generated via https://github.com/cbeer/deprecation and there's not much we can do about a lot of them (some are thrown by code in Blacklight) so we should look into globally silencing deprecation warnings in production, at least.
 * search(?) breadcrumbs have changed classes -- `.filterName` is now `.filter-name` -- there are probably more examples of these, need to scan CSS rules
