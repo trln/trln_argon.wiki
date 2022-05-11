@@ -1,3 +1,16 @@
+# About these Notes
+This is a living document for the migration to Blacklight 7 for TRLN shared code and local applications. All are encouraged to contribute to this document as you update your local applications.
+
+## Questions & Issues
+If you run into an issue or have a question not answered by this wiki, please Slack the trln_discovery_dev channel. There is a lot of work to update local applications, but others will answer questions as they have bandwidth.
+
+For reporting issues, it is helpful to share related public code, when it was last working, and other relevant details that might help others troubleshoot the issue.
+
+# Argon 2 Branch
+TRLN shared Argon code was updated to Blacklight 7. All local apps should be point to the branch `argon-2`.
+
+[https://github.com/trln/trln_argon/tree/argon-2](https://github.com/trln/trln_argon/tree/argon-2)
+
 # This is a to-do list
 
 * After upgrading the Rails gem version, do the following _in order_:
