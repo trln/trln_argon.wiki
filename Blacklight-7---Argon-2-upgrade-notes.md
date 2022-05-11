@@ -28,7 +28,7 @@
     - remove `:trackable` from devise (User model)
 
 * various partial/template changes
-   - `blacklight_suggest_index_path` will fail, use `suggest_catalog_index_path` instead (look at `bundle exec rails routes` for this kind of thing)
+   - `blacklight.suggest_index_path` will fail, use `suggest_index_catalog_path` instead (look at `bundle exec rails routes` for this kind of thing)
    - if you have overrides for displaying the field groups on the full record page (subjects, other details etc.) these are now rendered via viewcomponents.
    - anything referencing `ajax_modal` partial should use `blacklight_modal` (or the dashed version if in JS/CSS)
 
