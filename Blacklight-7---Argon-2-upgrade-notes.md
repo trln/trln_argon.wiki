@@ -16,7 +16,7 @@ Summary of version changes that local apps should at least match:
 * Rails 6.1
 * Ruby 2.6 or 2.7 (Ruby 3 is something people could use, but we won't be able to provide assistance for Ruby 3 at this time)
 * Bootstrap 4
-* Blacklight 7.2.4 (7.2.5 is a bit of a moving target right now so the team decided to pin to 7.2.4 so local development could proceed; we will need to revisit updating to 7.2.5 or 8 later)
+* Blacklight 7.24.0 (in Gemfile: `~> 7.24.0`) (7.25 is a bit of a moving target right now so the team decided to pin to 7.24 so local development could proceed; we will need to revisit updating to 7.25 or 8 later)
 
 # This is a to-do list
 
@@ -72,6 +72,13 @@ class ApplicationController < ActionController::Base
 * deployment will have to respect Rails 6' security measure where the hostname must be specified (https://blog.saeloun.com/2019/10/31/rails-6-adds-guard-against-dns-rebinding-attacks.html) -- even for dev, will need to add `catalog-local.lib.ncsu.edu` or similar to enable pulling in shared headers via CORS (NC State only; y'all can probably use `localhost`).  In production, will have to pull hostname(s) from environment
 * investigate vendoring for JS and CSS (so we can use importmaps in rails 7 or just keep using sprockets)
 * there are a lot of deprecation warnings generated via https://github.com/cbeer/deprecation and there's not much we can do about a lot of them (some are thrown by code in Blacklight) so we should look into globally silencing deprecation warnings in production, at least.
+
+## CSS/SCSS
+
+* variables that used to be defined in `app/views/stylesheets/trln_argon_variables_defaults.scss` have changed ([v1.3.29](https://github.com/trln/trln_argon/blob/v1.3.29/app/assets/stylesheets/trln_argon/trln_argon_variables_defaults.scss) vs. [current argon-2 branch](https://github.com/trln/trln_argon/blob/argon-2/app/assets/stylesheets/trln_argon/trln_argon_variables_defaults.scss)); if you have local SCSS stylesheets that reference them, your assets may not compile or you will not be overriding them correctly.
+
 * search(?) breadcrumbs have changed classes -- `.filterName` is now `.filter-name` -- there are probably more examples of these, need to scan CSS rules
+
+
 * many `col-md-*` classes have changed, usually for the better, but sometimes prompted by changes in BL 7 -- whenever we see spacing issues this is a potential culprit
 
