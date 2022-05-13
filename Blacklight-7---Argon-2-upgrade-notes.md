@@ -40,6 +40,7 @@ Summary of version changes that local apps should at least match:
 * various JS/CSS changes as noted under `app/assets`
    - `bootstrap-sprockets` should not be used (even though we are using Bootstrap and sprockets ...)
    - `blacklight/core` is no longer a JS asset, so should be removed.  No replacement?
+* read and understand https://guides.rubyonrails.org/classic_to_zeitwerk_howto.html --especially if classes are not being found when you think they probably should be.
 
 * changes to controller methods:
     - if you are using bare `fetch` to fetch documents, that should be `search_service.fetch`
