@@ -69,10 +69,27 @@ class ApplicationController < ActionController::Base
 
 * We will probably need to start overriding some templates that are now hosted with [ViewComponents](https://viewcomponent.org) (ongoing)
   * sample PR for `trln_argon` outlining the process: https://github.com/trln/trln_argon/pull/318
-* JavaScript generation has changed a bit; see https://github.com/projectblacklight/blacklight/wiki/Using-Sprockets-to-compile-javascript-assets#customization-options (one-time)
+
 * deployment will have to respect Rails 6' security measure where the hostname must be specified (https://blog.saeloun.com/2019/10/31/rails-6-adds-guard-against-dns-rebinding-attacks.html) -- even for dev, will need to add `catalog-local.lib.ncsu.edu` or similar to enable pulling in shared headers via CORS (NC State only; y'all can probably use `localhost`).  In production, will have to pull hostname(s) from environment
 * investigate vendoring for JS and CSS (so we can use importmaps in rails 7 or just keep using sprockets)
 * there are a lot of deprecation warnings generated via https://github.com/cbeer/deprecation and there's not much we can do about a lot of them (some are thrown by code in Blacklight) so we should look into globally silencing deprecation warnings in production, at least.
+
+## JS/Assets
+
+JavaScript generation has changed a bit; see https://github.com/projectblacklight/blacklight/wiki/Using-Sprockets-to-compile-javascript-assets#customization-options (one-time)
+
+Since every application needs to have a copy of `blacklight/blacklight.js` that does not include the "stock" version of `autocomplete.js`,
+we need to generate the equivalent for ourselves (in BL 7, `blacklight.js` is precompiled with this included).  You need to make two changes
+to your application:
+
+1. allow searching for JS assets under `app/javascript` (which is where BL keeps this code now)
+2. Create a `blacklight/blacklight.js` that does not include their `autocomplete.js`
+
+### The remainder of this section reflects a PR that has not yet been merged https://github.com/trln/trln_argon/pull/331
+
+These can be applied in your application by running
+
+    $ bundle exec rails trln_argon:regenerate_blacklight_js
 
 ## CSS/SCSS
 
