@@ -89,9 +89,7 @@ to your application:
 1. allow searching for JS assets under `app/javascript` (which is where BL keeps this code now)
 2. Create a `blacklight/blacklight.js` that does not include their `autocomplete.js`
 
-### The remainder of this section reflects a PR that has not yet been merged https://github.com/trln/trln_argon/pull/331
-
-These can be applied in your application by running
+The above two adjustments can be applied in your application by running
 
     $ bundle exec rails trln_argon:regenerate_blacklight_js
 
