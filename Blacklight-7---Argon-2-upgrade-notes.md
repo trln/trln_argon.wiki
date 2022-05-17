@@ -76,6 +76,10 @@ class ApplicationController < ActionController::Base
 
 ## JS/Assets
 
+Blacklight's JavaScript is using reasonably new ES6 syntax that is actually probably supported in most of the browsers you are supporting, but you may be using compressors/minifiers (such as `uglifier`), especially when precompiling assets for production, that aren't fully up to date on all this stuff.  Unfortunately [uglifier doesn't support 'optional chaining', a feature from 2020](https://github.com/lautis/uglifier/issues/174) and so you should probably investigate some other compressor/compiler, such as https://github.com/terser/terser as recommended by the Rails project itself: https://github.com/rails/sprockets/pull/713
+
+Or something else -- just warning you uglifier won't work any more.
+
 JavaScript generation has changed a bit; see https://github.com/projectblacklight/blacklight/wiki/Using-Sprockets-to-compile-javascript-assets#customization-options (one-time)
 
 Since every application needs to have a copy of `blacklight/blacklight.js` that does not include the "stock" version of `autocomplete.js`,
