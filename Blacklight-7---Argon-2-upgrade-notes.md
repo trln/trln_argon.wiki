@@ -76,9 +76,9 @@ class ApplicationController < ActionController::Base
 
 ## JS/Assets
 
-Blacklight's JavaScript is using reasonably new ES6 syntax that is actually probably supported in most of the browsers you are supporting, but you may be using compressors/minifiers (such as `uglifier`), especially when precompiling assets for production, that aren't fully up to date on all this stuff.  Unfortunately [uglifier doesn't support 'optional chaining', a feature from 2020](https://github.com/lautis/uglifier/issues/174) and so you should probably investigate some other compressor/compiler, such as https://github.com/terser/terser as recommended by the Rails project itself: https://github.com/rails/sprockets/pull/713
+Blacklight's JavaScript is using reasonably new ES6 syntax that is actually probably supported in most of the browsers you are supporting, but you may be using compressors/minifiers (such as `uglifier`), especially when precompiling assets for production, that aren't fully up to date on all this stuff.  Unfortunately [uglifier doesn't support 'optional chaining', a feature from 2020](https://github.com/lautis/uglifier/issues/174) and so you should probably investigate some other compressor/compiler, such as https://github.com/ahorek/terser-ruby as recommended by the Rails project itself: https://github.com/rails/sprockets/pull/713
 
-Or something else -- just warning you uglifier won't work any more.
+Or something else -- just warning you uglifier won't work any more.  If you want to use terser, find the line in your Gemile that says something like `gem 'uglifier', '~> something'` and replace it with `gem 'terser', '~> 1.0'` and you should be good to go. Note that, like `uglifier`, `terser` is a wrapper around a JavaScript library and so needs an `execjs` compatible runtime (such as `nodejs`) installed to run.  You would typically only use `uglifier` or `terser` when running `assets:precompile` as part of a production deploy.
 
 JavaScript generation has changed a bit; see https://github.com/projectblacklight/blacklight/wiki/Using-Sprockets-to-compile-javascript-assets#customization-options (one-time)
 
