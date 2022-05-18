@@ -40,7 +40,12 @@ Summary of version changes that local apps should at least match:
 * various JS/CSS changes as noted under `app/assets`
    - `bootstrap-sprockets` should not be used (even though we are using Bootstrap and sprockets ...)
    - `blacklight/core` is no longer a JS asset, so should be removed.  No replacement?
+
+## Zeitwerk Mode
+
 * read and understand https://guides.rubyonrails.org/classic_to_zeitwerk_howto.html --especially if classes are not being found when you think they probably should be.
+* one thing Zeitwerk (responsible for loading application pieces) does is enforce certain assumptions about class names in certain files, e.g. `app/services/my_nifty_service.rb` had better define a class named `MyNiftyService` and not `MYNiftyService` or Zeitwerk will prevent startup.  It will also aggressively preload controllers -- even ones you may not be using -- so it will find various errors if classes have moved or been removed, that otherwise wouldn't be showing up. _*this only happens in production mode*_ so be sure to set `RAILS_ENV` to `production` while testing to catch these things.
+
 
 * changes to controller methods:
     - if you are using bare `fetch` to fetch documents, that should be `search_service.fetch`
