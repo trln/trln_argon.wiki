@@ -17,6 +17,8 @@ Summary of version changes that local apps should at least match:
 * Ruby 2.6 or 2.7 (Ruby 3 is something people could use, but we won't be able to provide assistance for Ruby 3 at this time)
 * Bootstrap 4 (https://getbootstrap.com/docs/4.0/migration/)
 * Blacklight 7.24.0 (in Gemfile: `~> 7.24.0`) (7.25 is a bit of a moving target right now so the team decided to pin to 7.24 so local development could proceed; we will need to revisit updating to 7.25 or 8 later)
+  * https://github.com/projectblacklight/blacklight/wiki/Update-to-Blacklight-7.0.1
+  * https://github.com/projectblacklight/blacklight/wiki/Configuration---Results-View
 
 # This is a to-do list
 
@@ -25,8 +27,7 @@ Summary of version changes that local apps should at least match:
   2. run `bundle exec rails app:update` -- this starts an interactive process allowing you to edit various configuration 
      files, view diffs, and so forth.  If you have local configuration, it's kind of dangerous to type 'Y', so use `d` and `n` a lot.  If you do overwrite a file and it breaks or you lose some customisations, `git checkout -- [path to file]` is your friend.
 * note Rails 6 demands that all the stuff needed to support `ActiveStorage`, which we are not using, be installed, and some of that involves database tables and hence migrations.  So you'll need to run `bundle exec rails db:migrate` and you should probably add `config.active_storage.service = :local` to `config/application.rb` (or to individual environment files, but we're _globally_ not using it so ...).  This may still break, because it will create a migration to create a table that already exists, so you can add `if_not_exists:true` to the failing migration and we'll have inconsistent tables that we're not using.  Adjust tables manually if you have the time.  (_this advice will need to be updated for production_)
-* https://github.com/projectblacklight/blacklight/wiki/Update-to-Blacklight-7.0.1
-* https://github.com/projectblacklight/blacklight/wiki/Configuration---Results-View
+
 * (for development only) enabled better_errors console on error pages in development by ensuring the following is in
   `config/environments/development.rb` : 
 ```ruby 
@@ -36,10 +37,10 @@ Summary of version changes that local apps should at least match:
 ```
    something like this might already be present with a hard-coded IP
 * need `require 'blacklight' at the top of `config/initializers/blacklight_configuration.rb` 
-* layouts have changed -- Blacklight::Controller has added `#determine_layout` method (which must be configured, as it's installed by the generator) to dynamically determine the layout for any given request.
+* layouts have changed -- `Blacklight::Controller` has added `#determine_layout` method (which must be configured, as it's installed by the generator) to dynamically determine the layout for any given request; this should go in your `ApplicationController`
 * various JS/CSS changes as noted under `app/assets`
    - `bootstrap-sprockets` should not be used (even though we are using Bootstrap and sprockets ...)
-   - `blacklight/core` is no longer a JS asset, so should be removed.  No replacement?
+   - any references to Blacklight CSS will probably need to be retooled (see below); one example is that `blacklight/core` is no longer a JS asset, so should be removed.
 
 ## Zeitwerk Mode
 
@@ -75,8 +76,8 @@ class ApplicationController < ActionController::Base
 * We will probably need to start overriding some templates that are now hosted with [ViewComponents](https://viewcomponent.org) (ongoing)
   * sample PR for `trln_argon` outlining the process: https://github.com/trln/trln_argon/pull/318
 
-* deployment will have to respect Rails 6' security measure where the hostname must be specified (https://blog.saeloun.com/2019/10/31/rails-6-adds-guard-against-dns-rebinding-attacks.html) -- even for dev, will need to add `catalog-local.lib.ncsu.edu` or similar to enable pulling in shared headers via CORS (NC State only; y'all can probably use `localhost`).  In production, will have to pull hostname(s) from environment
-* investigate vendoring for JS and CSS (so we can use importmaps in rails 7 or just keep using sprockets)
+* deployment will have to respect Rails 6' security measure where the hostname must be specified (https://blog.saeloun.com/2019/10/31/rails-6-adds-guard-against-dns-rebinding-attacks.html) -- even for dev, NC State will need to add `catalog-local.lib.ncsu.edu` or similar to enable pulling in shared headers via CORS (NC State only; y'all can probably use `localhost`).  In production, will have to pull hostname(s) from environment
+* investigate vendoring for JS and CSS (so we can use importmaps in rails 7 or just keep using sprockets) -- not required!
 * there are a lot of deprecation warnings generated via https://github.com/cbeer/deprecation and there's not much we can do about a lot of them (some are thrown by code in Blacklight) so we should look into globally silencing deprecation warnings in production, at least.
 
 ## JS/Assets
@@ -103,7 +104,7 @@ The above two adjustments can be applied in your application by running
 * you may have been relying on Bootstrap-specific class names for some styling, e.g. `.hidden` from BS is gone, replaced by `.d-none` -- see the upgrade guide at the top for more.
 * variables that used to be defined in `app/views/stylesheets/trln_argon_variables_defaults.scss` have changed ([v1.3.29](https://github.com/trln/trln_argon/blob/v1.3.29/app/assets/stylesheets/trln_argon/trln_argon_variables_defaults.scss) vs. [current argon-2 branch](https://github.com/trln/trln_argon/blob/argon-2/app/assets/stylesheets/trln_argon/trln_argon_variables_defaults.scss)); if you have local SCSS stylesheets that reference them, your assets may not compile or you will not be overriding them correctly.
 
-* search(?) breadcrumbs have changed classes -- `.filterName` is now `.filter-name` -- there are probably more examples of these, need to scan CSS rules
+* search(?) breadcrumbs have changed classes -- `.filterName` is now `.filter-name` -- there are probably more examples of these (camel case =&gt; dashed), need to scan CSS rules
 
 
 * many `col-md-*` classes have changed, usually for the better, but sometimes prompted by changes in BL 7 -- whenever we see spacing issues this is a potential culprit
