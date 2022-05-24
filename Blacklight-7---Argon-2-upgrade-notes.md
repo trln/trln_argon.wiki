@@ -36,7 +36,7 @@ Summary of version changes that local apps should at least match:
   BetterErrors::Middleware.allow_ip! local_ip if defined? BetterErrors && Rails.env == :development
 ```
    something like this might already be present with a hard-coded IP
-* need `require 'blacklight' at the top of `config/initializers/blacklight_configuration.rb` 
+* need `require 'blacklight'` at the top of `config/initializers/blacklight_configuration.rb` 
 * layouts have changed -- `Blacklight::Controller` has added `#determine_layout` method (which must be configured, as it's installed by the generator) to dynamically determine the layout for any given request; this should go in your `ApplicationController`
 * various JS/CSS changes as noted under `app/assets`
    - `bootstrap-sprockets` should not be used (even though we are using Bootstrap and sprockets ...)
