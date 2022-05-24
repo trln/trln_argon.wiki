@@ -15,7 +15,7 @@ TRLN shared Argon code was updated to Blacklight 7. All local apps should be poi
 Summary of version changes that local apps should at least match:
 * Rails 6.1
 * Ruby 2.6 or 2.7 (Ruby 3 is something people could use, but we won't be able to provide assistance for Ruby 3 at this time)
-* Bootstrap 4
+* Bootstrap 4 (https://getbootstrap.com/docs/4.0/migration/)
 * Blacklight 7.24.0 (in Gemfile: `~> 7.24.0`) (7.25 is a bit of a moving target right now so the team decided to pin to 7.24 so local development could proceed; we will need to revisit updating to 7.25 or 8 later)
 
 # This is a to-do list
@@ -100,6 +100,7 @@ The above two adjustments can be applied in your application by running
 
 ## CSS/SCSS
 
+* you may have been relying on Bootstrap-specific class names for some styling, e.g. `.hidden` from BS is gone, replaced by `.d-none` -- see the upgrade guide at the top for more.
 * variables that used to be defined in `app/views/stylesheets/trln_argon_variables_defaults.scss` have changed ([v1.3.29](https://github.com/trln/trln_argon/blob/v1.3.29/app/assets/stylesheets/trln_argon/trln_argon_variables_defaults.scss) vs. [current argon-2 branch](https://github.com/trln/trln_argon/blob/argon-2/app/assets/stylesheets/trln_argon/trln_argon_variables_defaults.scss)); if you have local SCSS stylesheets that reference them, your assets may not compile or you will not be overriding them correctly.
 
 * search(?) breadcrumbs have changed classes -- `.filterName` is now `.filter-name` -- there are probably more examples of these, need to scan CSS rules
