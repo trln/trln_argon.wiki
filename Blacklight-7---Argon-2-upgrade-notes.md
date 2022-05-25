@@ -101,6 +101,9 @@ The above two adjustments can be applied in your application by running
 
     $ bundle exec rails trln_argon:regenerate_blacklight_js
 
+### Popper 
+add `//= require 'popper'` near the top of your `/app/assets/javascripts/application.js`
+
 ## CSS/SCSS
 
 * you may have been relying on Bootstrap-specific class names for some styling, e.g. `.hidden` from BS is gone, replaced by `.d-none` -- see the upgrade guide at the top for more.
@@ -110,4 +113,3 @@ The above two adjustments can be applied in your application by running
 
 
 * many `col-md-*` classes have changed, usually for the better, but sometimes prompted by changes in BL 7 -- whenever we see spacing issues this is a potential culprit
-
