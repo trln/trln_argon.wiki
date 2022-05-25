@@ -42,6 +42,8 @@ Summary of version changes that local apps should at least match:
    - `bootstrap-sprockets` should not be used (even though we are using Bootstrap and sprockets ...)
    - any references to Blacklight CSS will probably need to be retooled (see below); one example is that `blacklight/core` is no longer a JS asset, so should be removed.
 
+* *Advanced Search* has changed a bit, currently we are exploring how to serve the advanced search page from `/advanced` and `/trln_advanced` as it was in the Argon 1.x series but for now it's moved to `/catalog/advanced` and `/trln/advanced`.  Some internal application links ("Edit Search", for example) may be broken right now for this reason.  If we are unable to move things back to the old URLs, you may have to tweak your Apache configurations to redirect `/advanced` and `/trln_advanced` to the slashy versions.  This note will be struck out should we get this resolved in the application.
+
 ## Zeitwerk Mode
 
 * read and understand https://guides.rubyonrails.org/classic_to_zeitwerk_howto.html --especially if classes are not being found when you think they probably should be.
