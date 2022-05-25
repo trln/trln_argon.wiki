@@ -81,6 +81,7 @@ class ApplicationController < ActionController::Base
 * deployment will have to respect Rails 6' security measure where the hostname must be specified (https://blog.saeloun.com/2019/10/31/rails-6-adds-guard-against-dns-rebinding-attacks.html) -- even for dev, NC State will need to add `catalog-local.lib.ncsu.edu` or similar to enable pulling in shared headers via CORS (NC State only; y'all can probably use `localhost`).  In production, will have to pull hostname(s) from environment
 * investigate vendoring for JS and CSS (so we can use importmaps in rails 7 or just keep using sprockets) -- not required!
 * there are a lot of deprecation warnings generated via https://github.com/cbeer/deprecation and there's not much we can do about a lot of them (some are thrown by code in Blacklight) so we should look into globally silencing deprecation warnings in production, at least.
+  ** for that, add `Deprecation.default_deprecation_behavior = :silence` to `config/environments/production.rb` in your app.
 
 ## JS/Assets
 
@@ -102,7 +103,12 @@ The above two adjustments can be applied in your application by running
     $ bundle exec rails trln_argon:regenerate_blacklight_js
 
 ### Popper 
-add `//= require 'popper'` near the top of your `/app/assets/javascripts/application.js`
+
+This may or may not be necessary, depending on your application, but if you see warnings in the JS console similar to `Bootstrap dropdowns require Popper', add 
+
+`//= require popper` 
+
+near the top of your `/app/assets/javascripts/application.js`
 
 ## CSS/SCSS
 
