@@ -1,0 +1,2 @@
+# About these Notes
+This is a living document for the migration to Blacklight 8 for TRLN shared code and local applications. All are encouraged to contribute to this document as you update your local applications.
