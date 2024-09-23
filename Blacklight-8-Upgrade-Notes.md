@@ -46,6 +46,7 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
 ## jQuery
 * We will need to decide whether TRLN Argon still depends on jQuery, esp. given that Bootstrap 5 does not
 * If we are dropping jQuery, we need to rewrite all existing jQuery using ES6. We would also need to completely rewrite our Chosen-Rails fork as it depends on jQuery and is currently written in CoffeeScript.
+  * Possible Chosen alternative https://github.com/Choices-js/Choices
 * If we are retaining jQuery, we should revisit the version in use, and also ensure it is getting added appropriately as a dependency
 
 ## SCSS (DartSass?)
