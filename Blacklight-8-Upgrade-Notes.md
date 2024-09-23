@@ -3,18 +3,73 @@ This is a living document for the migration to Blacklight 8 for TRLN shared code
 
 ## Questions & Issues
 
-If you encounter an issue or have a question not answered by this wiki, please post it in the trln_discovery_dev Slack channel. Others will respond as they have bandwidth.
+If you encounter an issue or have a question not answered by this wiki, please post it in the `#trln_discovery_dev` Slack channel. Others will respond as they have bandwidth.
 
 When reporting issues, it's helpful to share related public code, the last time it was working, and any other relevant details that might assist others in troubleshooting the issue.
 
 # Blacklight 8 Branch
 
-In the trln_argon repository, the [Blacklight 8](https://github.com/trln/trln_argon/tree/Blacklight-8) branch has been created, so all new related changes and fixes should be merged into this branch. When testing the local application, it should be pointed to the blacklight-8 branch.
+In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_argon/tree/Blacklight-8) branch has been created, so all new related changes and fixes should be merged into this branch. When testing a local application, it should be pointed to the `Blacklight-8` branch.
 
-## What changed in trln_argon from Blacklight 8?
+# What's Different About Blacklight 8?
 
-Summary of version changes:
+## Blacklight Community Resources on Blacklight 8
+* [**Upgrading to Blacklight 8**](https://github.com/projectblacklight/blacklight/wiki/Upgrading-to-Blacklight-8) Blacklight wiki. See esp. [Upgrade Notes](https://github.com/projectblacklight/blacklight/wiki/Upgrading-to-Blacklight-8#upgrade-notes).
+* The [Customizing Blacklight Tutorial Series](https://workshop.projectblacklight.org/) has an excellent walkthrough describing the basics of customizing a Blacklight 8 application, e.g., [Updating the home page](https://workshop.projectblacklight.org/v8.0.0.alpha/first_change/) (click the top-left hamburger icon to browse the navigation)
 
-* blacklight_range_limit 8.5.0
+## Blacklight 8 Release Notes
+* [v8.0.0](https://github.com/projectblacklight/blacklight/releases/tag/v8.0.0) (Mar 16, 2023)
+* [v8.0.1](https://github.com/projectblacklight/blacklight/releases/tag/v8.0.1) (May 1, 2023)
+* [v8.1.0](https://github.com/projectblacklight/blacklight/releases/tag/v8.1.0) (Nov 9, 2023)
+* [v8.2.0](https://github.com/projectblacklight/blacklight/releases/tag/v8.2.0) (May 31, 2024)
+* [v8.2.1](https://github.com/projectblacklight/blacklight/releases/tag/v8.2.1) (Jun 4, 2024)
+* [v8.2.2](https://github.com/projectblacklight/blacklight/releases/tag/v8.2.2) (Jun 6, 2024)
+* [v8.3.0](https://github.com/projectblacklight/blacklight/releases/tag/v8.3.0) (Jun 7, 2024)
+* [v8.4.0](https://github.com/projectblacklight/blacklight/releases/tag/v8.4.0) (Sep 18, 2024)
+* [More release notes](https://github.com/projectblacklight/blacklight/releases)
+
+# Other Example TRLN Uses of Blacklight 8
+* [Duke's Arclight app](https://archives.lib.duke.edu/) uses BL8. See [implementation notes](https://gitlab.oit.duke.edu/dul-its/dul-arclight/-/wikis/Notes-on-Upgrading-from-ArcLight-0.5-to-1.0), esp. parts about BL8 & Bootstrap 5. The BL8-based [arclight engine](https://github.com/projectblacklight/arclight) may provide a useful comparison point for the trln_argon engine.
+
+# Major Areas to Explore
+
+## Blacklight Plugins
+* Per the [Upgrading to Blacklight 8 docs](https://github.com/projectblacklight/blacklight/wiki/Upgrading-to-Blacklight-8), not all plugins are currently compatible with BL8. TRLN Argon currently depends on three: 1) [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search/tree/main), 2) [blacklight_range_limit](https://github.com/projectblacklight/blacklight_range_limit), 3) [blacklight-hierarchy](https://github.com/sul-dlss/blacklight-hierarchy).
+* [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search) might not be fully compatible. If that's true, is this the time to drop it and move to the native BL advanced search?
+
+## Bootstrap 5
+* [**Migrating to Bootstrap v5**](https://getbootstrap.com/docs/5.0/migration/) (official docs)
+* There are _many, many breaking changes_ listed that will necessitate changes to most of our templates/partials, some components, several scripts/styles, and some helpers.
+* Bootstrap 4 reached EOL in Jan 2023 and is no longer being maintained. It currently has at least one known security vulnerability. As of Sep 2024, (BL8 will no longer support BS4)[https://github.com/projectblacklight/blacklight/commit/6c88903042d7ac0f8884f0a6fae1ff148f1ac76b].
+* BS5 notably drops jQuery out-of-the-box
+
+## jQuery
+* We will need to decide whether TRLN Argon still depends on jQuery, esp. given that Bootstrap 5 does not
+* If we are dropping jQuery, we need to rewrite all existing jQuery using ES6
+* If we are retaining jQuery, we should revisit the version in use, and also ensure it is getting added appropriately as a dependency
+
+## SCSS (DartSass?)
+* The `sassc-rails` gem currently used by TRLN Argon has been unmaintained since 2019 and is deprecated. We have to drop it.
+* It is possible that we may no longer need to support Sass. But if we do, we need a modern way to do it, e.g.:
+* [DartSass-Rails](https://github.com/rails/dartsass-rails) (see https://guides.rubyonrails.org/asset_pipeline.html#dartsass-rails) which does not depend on Node.js
+* [CSSBundlingRails](https://github.com/rails/cssbundling-rails) (see https://guides.rubyonrails.org/asset_pipeline.html#cssbundling-rails) depends on Node.js
+
+## JavaScript Packaging
+* Rails support for JS tooling changes frequently. The Blacklight engine GitHub repo does not seem to have up-to-date info or recommendations here. 
+* The [Rails Asset Pipeline docs](https://guides.rubyonrails.org/asset_pipeline.html) provide a solid overview.
+* Out of the box, Rails steers implementers to use [ImportMaps](https://github.com/rails/importmap-rails) for managing JS and [Sprockets](https://github.com/rails/sprockets) for CSS.
+
+## Code Style
+* Rubocop has been valuable for consistent / clean code; need to update and ensure proper configuration
+* Can/should we introduce more linting tools, e.g., [ERBLint](https://github.com/Shopify/erb_lint), [ESLint](https://github.com/eslint/eslint), etc.?
+
+## Other Dependencies
+* We need to ensure all TRLN Argon's dependencies are up to date
+* E.g., we should no longer retain any code/tests accommodating Ruby < 3.1 or Rails < 7.1
+
+# What Has Changed in `trln_argon` in the Upgrade to Blacklight 8?
+
+## Summary of dependency changes
+* blacklight_range_limit 7 -> 8
 
 
