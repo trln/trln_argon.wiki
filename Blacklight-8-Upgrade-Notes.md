@@ -40,7 +40,7 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
 ## Bootstrap 5
 * [**Migrating to Bootstrap v5**](https://getbootstrap.com/docs/5.0/migration/) (official docs)
 * There are _many, many breaking changes_ listed that will necessitate changes to most of our templates/partials, some components, several scripts/styles, and some helpers.
-* Bootstrap 4 reached EOL in Jan 2023 and is no longer being maintained. It currently has at least one known security vulnerability. As of Sep 2024, (BL8 will no longer support BS4)[https://github.com/projectblacklight/blacklight/commit/6c88903042d7ac0f8884f0a6fae1ff148f1ac76b].
+* Bootstrap 4 reached EOL in Jan 2023 and is no longer being maintained. It currently has at least one known security vulnerability. As of Sep 2024, [BL8 will no longer support BS4](https://github.com/projectblacklight/blacklight/commit/6c88903042d7ac0f8884f0a6fae1ff148f1ac76b).
 * BS5 notably drops jQuery out-of-the-box
 
 ## jQuery
