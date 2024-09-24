@@ -54,11 +54,13 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
 * It is possible that we may no longer need to support Sass. But if we do, we need a modern way to do it, e.g.:
 * [DartSass-Rails](https://github.com/rails/dartsass-rails) (see https://guides.rubyonrails.org/asset_pipeline.html#dartsass-rails) which does not depend on Node.js
 * [CSSBundlingRails](https://github.com/rails/cssbundling-rails) (see https://guides.rubyonrails.org/asset_pipeline.html#cssbundling-rails) depends on Node.js
+* It seems there's some effort to phase out sprockets https://github.com/rails/rails/pull/52887
 
 ## JavaScript Packaging
 * Rails support for JS tooling changes frequently. The Blacklight engine GitHub repo does not seem to have up-to-date info or recommendations here. 
 * The [Rails Asset Pipeline docs](https://guides.rubyonrails.org/asset_pipeline.html) provide a solid overview.
 * Out of the box, Rails steers implementers to use [ImportMaps](https://github.com/rails/importmap-rails) for managing JS and [Sprockets](https://github.com/rails/sprockets) for CSS.
+* Just my two cents (Dean), but I like https://vite-ruby.netlify.app/guide/rails.html for asset management. It might be too much as we currently don't transpile any JS.
 
 ## Code Style
 * Rubocop has been valuable for consistent / clean code; need to update and ensure proper configuration
