@@ -77,8 +77,8 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
 
 ## Summary of changes to Views/Components
 * Blacklight's `app/views/catalog/_search_sidebar.html.erb` is deprecated and replaced by `app/components/blacklight/search/sidebar_component.html.erb`, which is now rendered by `app/views/catalog/index.html.erb`. To account for this, the following changes were made in `trln-argon` with [https://github.com/trln/trln_argon/pull/436](https://github.com/trln/trln_argon/pull/436):
-- Override `app/views/catalog/index.html.erb` to render custom `catalog/local_filter` partial above facets
-- Modify `app/views/catalog/_local_filter.html.erb` to include markup previously rendered by `app/views/catalog/_search_sidebar.html.erb`
-- Add deprecation note to `app/views/catalog/_search_sidebar.html.erb`
+  * Override `app/views/catalog/index.html.erb` to render custom `catalog/local_filter` partial above facets
+  * Modify `app/views/catalog/_local_filter.html.erb` to include markup previously rendered by `app/views/catalog/_search_sidebar.html.erb`
+  * Add deprecation note to `app/views/catalog/_search_sidebar.html.erb`
 
 
