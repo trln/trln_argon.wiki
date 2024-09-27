@@ -75,4 +75,8 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
 ## Summary of dependency changes
 * blacklight_range_limit 7 -> 8
 
+## Summary of changes to Views/Components
+* Blacklight's `app/views/catalog/_search_sidebar.html.erb` is deprecated and replaced by `app/components/blacklight/search/sidebar_component.html.erb`, which is now rendered by `app/views/catalog/index.html.erb`. To account for this, the following changes were made in `trln-argon`:
+
+
 
