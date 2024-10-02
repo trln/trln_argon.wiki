@@ -81,4 +81,93 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
   * Modify `app/views/catalog/_local_filter.html.erb` to include markup previously rendered by `app/views/catalog/_search_sidebar.html.erb`
   * Add deprecation note to `app/views/catalog/_search_sidebar.html.erb`
 
+# Bootstrap 4 to 5 Updates to trln_argon
+
+## Migration Guide
+
+https://getbootstrap.com/docs/5.0/migration/
+
+## PR: https://github.com/trln/trln_argon/pull/437
+
+#### Note: If a change from the guide is not mentioned below it was either non-breaking or not found in our application as far as I can tell
+
+## SASS Changes:
+
+https://getbootstrap.com/docs/5.0/migration/#sass
+
+- We needed to bump up the breakpoint one level. Previously bootstrap used the next breakpoint
+
+See https://github.com/trln/trln_argon/pull/437/commits/90705c727121d5e1ccea0b2365ffff9a8019001a
+
+## Grid Changes:
+
+https://getbootstrap.com/docs/5.0/migration/#grid-updates
+
+- Updated `.no-gutters` to `.g-0`
+
+See https://github.com/trln/trln_argon/pull/437/commits/818bc8cad83838e022f3d6aff12549bd8cf262ed
+
+
+## Form Changes:
+
+https://getbootstrap.com/docs/5.0/migration/#forms
+
+- .form-group removed. Updated to using `.mb-3` or `.mb-4` for spacing
+- Updated `.custom-select` to `.form-select`
+- `.input-group-append` was removed. Layout looks fine with the class removed
+- `.form-text` no longer sets display, allowing you to create inline or block help text as you wish just by changing the HTML element. (We use form-text in bookmarking, but unable to check this as bookmarks don’t currently work.)
+See https://github.com/trln/trln_argon/pull/437/commits/4ce59ecbde28576a2a34757fe55fab6533b07d1e
+
+
+## Component Changes:
+
+https://getbootstrap.com/docs/5.0/migration/#components
+
+### Badges:
+
+https://getbootstrap.com/docs/5.0/migration/#badges
+
+- Updated `.badge-info` to `.bg-info`
+
+See https://github.com/trln/trln_argon/pull/437/commits/4ce59ecbde28576a2a34757fe55fab6533b07d1e
+
+### Close Buttons:
+
+https://getbootstrap.com/docs/5.0/migration/#close-button
+
+- Updated `.close` to `.btn-close`
+See https://github.com/trln/trln_argon/pull/437/commits/4ce59ecbde28576a2a34757fe55fab6533b07d1e
+
+### Jumbotron:
+
+https://getbootstrap.com/docs/5.0/migration/#jumbotron
+
+Recreated jumbotrons in this commit https://github.com/trln/trln_argon/pull/437/commits/89a25b435031520faa97afe51ddb972919c1b360
+
+Utilities:
+
+https://getbootstrap.com/docs/5.0/migration/#utilities
+
+- Updated `.font-weight-bold` to `.fw-bold`
+- Updated `.float-left` to `.float-start`
+- Updated `.float-right` to `.float-end`
+
+https://github.com/trln/trln_argon/pull/437/commits/74259142ecf07cd072aac22700b598ccdca1ae62
+
+### Helpers:
+
+https://getbootstrap.com/docs/5.0/migration/#helpers
+
+- Updated `.sr-only` to `.visually-hidden`
+
+See: https://github.com/trln/trln_argon/pull/437/commits/23d00fba2ba5802dcdd9f076869323a910c085d8
+
+## JavaScript Changes:
+
+Bootstrap data attributes are now namespaced to `data-bs-x`
+
+Updated built in BS 5 data attributes here https://github.com/trln/trln_argon/pull/437/commits/cc5c4ff787f900370edcaeeeed0083440d30094a
+
+
+
 
