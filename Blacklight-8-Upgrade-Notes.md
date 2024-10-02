@@ -131,6 +131,10 @@ https://getbootstrap.com/docs/5.0/migration/#badges
 
 See https://github.com/trln/trln_argon/pull/437/commits/4ce59ecbde28576a2a34757fe55fab6533b07d1e
 
+- `.bg-info` removed entirely as we were overidding `.badge-info` to make the background gray, which is the default.
+
+See https://github.com/trln/trln_argon/pull/437/commits/3e7ebec9cf2a19e59ce8474c2d9d8ef8d4da17cc
+
 ### Close Buttons:
 
 https://getbootstrap.com/docs/5.0/migration/#close-button
