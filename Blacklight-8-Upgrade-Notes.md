@@ -80,6 +80,7 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
   * Override `app/views/catalog/index.html.erb` to render custom `catalog/local_filter` partial above facets
   * Modify `app/views/catalog/_local_filter.html.erb` to include markup previously rendered by `app/views/catalog/_search_sidebar.html.erb`
   * Add deprecation note to `app/views/catalog/_search_sidebar.html.erb`
+* The `app/views/catalog_document_action.html.erb` partial is deprecated. Tools are now rendered via `ShowToolsComponent` and `ActionComponent`, and icons were added by overriding the label method in `ActionComponent`.
 
 # Bootstrap 4 to 5 Updates to trln_argon
 
