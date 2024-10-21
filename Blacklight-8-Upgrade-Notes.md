@@ -81,6 +81,7 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
   * Modify `app/views/catalog/_local_filter.html.erb` to include markup previously rendered by `app/views/catalog/_search_sidebar.html.erb`
   * Add deprecation note to `app/views/catalog/_search_sidebar.html.erb`
 * The `app/views/catalog/_document_action.html.erb` partial is deprecated. Tools are now rendered via `ShowToolsComponent` and `ActionComponent`, and icons were added by overriding the label method in `ActionComponent`.
+* The `app/views/catalog/_document.html.erb` and `app/views/catalog/_index.html.erb` partials are deprecated. Documents and metadata are now rendered via `TrlnArgon::DocumentComponent`, and it's set in the `controller_override.rb` with `config.index.document_component = TrlnArgon::DocumentComponent`.
 
 # Bootstrap 4 to 5 Updates to trln_argon
 
