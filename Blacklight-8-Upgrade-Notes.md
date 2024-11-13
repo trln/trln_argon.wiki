@@ -26,6 +26,8 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
 * [v8.2.2](https://github.com/projectblacklight/blacklight/releases/tag/v8.2.2) (Jun 6, 2024)
 * [v8.3.0](https://github.com/projectblacklight/blacklight/releases/tag/v8.3.0) (Jun 7, 2024)
 * [v8.4.0](https://github.com/projectblacklight/blacklight/releases/tag/v8.4.0) (Sep 18, 2024)
+* [v8.5.0](https://github.com/projectblacklight/blacklight/releases/tag/v8.5.0) (Oct 23, 2024)
+* [v8.6.0](https://github.com/projectblacklight/blacklight/releases/tag/v8.6.0) (Oct 25, 2024)
 * [More release notes](https://github.com/projectblacklight/blacklight/releases)
 
 # Other Example TRLN Uses of Blacklight 8
@@ -64,11 +66,12 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
 
 ## Code Style
 * Rubocop has been valuable for consistent / clean code; need to update and ensure proper configuration
-* Can/should we introduce more linting tools, e.g., [ERBLint](https://github.com/Shopify/erb_lint), [ESLint](https://github.com/eslint/eslint), etc.?
+* Can/should we introduce more linting tools, e.g., [ERBLint](https://github.com/Shopify/erb_lint), [ESLint](https://github.com/eslint/eslint), etc.? _Decided not to introduce into CI, but devs are free to do own linting if desired_
 
 ## Other Dependencies
 * We need to ensure all TRLN Argon's dependencies are up to date
-* E.g., we should no longer retain any code/tests accommodating Ruby < 3.1 or Rails < 7.1
+* E.g., we should no longer retain any code/tests accommodating Ruby < 3.0 or Rails < 7.1
+* Note that some partners will need to remain on Ruby 3.0 until 2025, so we will need some workarounds for 3.0 compatibility
 
 # What Has Changed in `trln_argon` in the Upgrade to Blacklight 8?
 
