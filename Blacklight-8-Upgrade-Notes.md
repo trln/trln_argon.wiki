@@ -28,6 +28,7 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
 * [v8.4.0](https://github.com/projectblacklight/blacklight/releases/tag/v8.4.0) (Sep 18, 2024)
 * [v8.5.0](https://github.com/projectblacklight/blacklight/releases/tag/v8.5.0) (Oct 23, 2024)
 * [v8.6.0](https://github.com/projectblacklight/blacklight/releases/tag/v8.6.0) (Oct 25, 2024)
+* [v8.7.0](https://github.com/projectblacklight/blacklight/releases/tag/v8.7.0) (Dec 4, 2024)
 * [More release notes](https://github.com/projectblacklight/blacklight/releases)
 
 # Other Example TRLN Uses of Blacklight 8
@@ -39,17 +40,23 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
 * Per the [Upgrading to Blacklight 8 docs](https://github.com/projectblacklight/blacklight/wiki/Upgrading-to-Blacklight-8), not all plugins are currently compatible with BL8. TRLN Argon currently depends on three: 1) [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search/tree/main), 2) [blacklight_range_limit](https://github.com/projectblacklight/blacklight_range_limit), 3) [blacklight-hierarchy](https://github.com/sul-dlss/blacklight-hierarchy).
 * [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search) might not be fully compatible. If that's true, is this the time to drop it and move to the native BL advanced search?
 
+> **Resolution**: Continued using `blacklight_advanced_search` plugin, with local mods for Chosen.js facet select UI and disallowing Solr `POST` requests. Worked with BL community to create a `blacklight_range_limit` version (9) compatible with BL8; `trln_argon` uses it in a minimal fashion (without Javascript b/c the plugin no longer supports Sprockets for JS). The `blacklight-hierarchy` gem required no changes.
+
 ## Bootstrap 5
 * [**Migrating to Bootstrap v5**](https://getbootstrap.com/docs/5.0/migration/) (official docs)
 * There are _many, many breaking changes_ listed that will necessitate changes to most of our templates/partials, some components, several scripts/styles, and some helpers.
 * Bootstrap 4 reached EOL in Jan 2023 and is no longer being maintained. It currently has at least one known security vulnerability. As of Sep 2024, [BL8 will no longer support BS4](https://github.com/projectblacklight/blacklight/commit/6c88903042d7ac0f8884f0a6fae1ff148f1ac76b).
 * BS5 notably drops jQuery out-of-the-box
 
+> **Resolution**: Removed all BS4 code in favor of BS5.
+
 ## jQuery
 * We will need to decide whether TRLN Argon still depends on jQuery, esp. given that Bootstrap 5 does not
 * If we are dropping jQuery, we need to rewrite all existing jQuery using ES6. We would also need to completely rewrite our Chosen-Rails fork as it depends on jQuery and is currently written in CoffeeScript.
   * Possible Chosen alternative https://github.com/Choices-js/Choices
 * If we are retaining jQuery, we should revisit the version in use, and also ensure it is getting added appropriately as a dependency
+
+> **Resolution**: Retained jQuery by explicitly adding `jquery-rails` gem `v4.6+`, which uses jquery `3.7+`.
 
 ## SCSS (DartSass?)
 * The `sassc-rails` gem currently used by TRLN Argon has been unmaintained since 2019 and is deprecated. We have to drop it.
@@ -58,15 +65,21 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
 * [CSSBundlingRails](https://github.com/rails/cssbundling-rails) (see https://guides.rubyonrails.org/asset_pipeline.html#cssbundling-rails) depends on Node.js
 * It seems there's some effort to phase out sprockets https://github.com/rails/rails/pull/52887
 
+> **Resolution**: Replaced `sassc-rails` with `dartsass-sprockets` and did a bit of dependency wrangling to continue compatibility with ruby 3.0 for the institutions still stuck using it. It proved infeasible to use `dartsass-rails` given [its limitations](https://github.com/rails/dartsass-rails/issues/43) dealing with some `trln_argon` dependencies that still need sprockets-specific processing.
+
 ## JavaScript Packaging
 * Rails support for JS tooling changes frequently. The Blacklight engine GitHub repo does not seem to have up-to-date info or recommendations here. 
 * The [Rails Asset Pipeline docs](https://guides.rubyonrails.org/asset_pipeline.html) provide a solid overview.
 * Out of the box, Rails steers implementers to use [ImportMaps](https://github.com/rails/importmap-rails) for managing JS and [Sprockets](https://github.com/rails/sprockets) for CSS.
 * Just my two cents (Dean), but I like https://vite-ruby.netlify.app/guide/rails.html for asset management. It might be too much as we currently don't transpile any JS.
 
+> **Resolution**: Kept Sprockets for handling JS in the asset pipeline for now rather than implementing `propshaft`, `vite`, `jsbundling-rails`, `importmap`, or other tooling. Note we created a proof-of-concept [proof-of-concept branch with a commit](https://github.com/trln/trln_argon/commit/9db1070683f70f3a019b255f6138cf44da1db91c) that demonstrates what would be needed to switch to `importmap`
+
 ## Code Style
 * Rubocop has been valuable for consistent / clean code; need to update and ensure proper configuration
-* Can/should we introduce more linting tools, e.g., [ERBLint](https://github.com/Shopify/erb_lint), [ESLint](https://github.com/eslint/eslint), etc.? _Decided not to introduce into CI, but devs are free to do own linting if desired_
+* Can/should we introduce more linting tools, e.g., [ERBLint](https://github.com/Shopify/erb_lint), [ESLint](https://github.com/eslint/eslint), etc.? 
+
+> **Resolution**: Updated rubocop rules to validate against 3.x but did not add more automated linting like `eslint` in CI; devs are free to use such tools locally if desired but not required.
 
 ## Other Dependencies
 * We need to ensure all TRLN Argon's dependencies are up to date
@@ -76,7 +89,12 @@ In the `trln_argon` repository, the [Blacklight 8](https://github.com/trln/trln_
 # What Has Changed in `trln_argon` in the Upgrade to Blacklight 8?
 
 ## Summary of dependency changes
-* blacklight_range_limit 7 -> 8
+* `blacklight` 7 -> 8
+* `bootstrap` 4 -> 5
+* `blacklight_range_limit` 7 -> 9
+* replaced `sassc-rails` with `dartsass-sprockets`
+* dropped trln fork of `chosen-rails`, instead vendored its compiled assets within `trln_argon`
+
 
 ## Summary of changes to Views/Components
 * Blacklight's `app/views/catalog/_search_sidebar.html.erb` is deprecated and replaced by `app/components/blacklight/search/sidebar_component.html.erb`, which is now rendered by `app/views/catalog/index.html.erb`. To account for this, the following changes were made in `trln-argon` via [https://github.com/trln/trln_argon/pull/436](https://github.com/trln/trln_argon/pull/436):
